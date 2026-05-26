@@ -6,6 +6,7 @@ import java.util.Map;
  * Utility to transfer variables in and out of a JShell evaluation.
  */
 public class VariablesTransfer {
+
     private static final ThreadLocal<Map<String, Object>> threadLocalVariables = new ThreadLocal<>();
 
     private VariablesTransfer() {
@@ -18,7 +19,7 @@ public class VariablesTransfer {
      * @param variables the name/value pairs
      */
     public static void setVariables(Map<String, Object> variables) {
-        threadLocalVariables.set(variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,7 +29,7 @@ public class VariablesTransfer {
      * @return the value of the variable, or <code>null</code> if not defined
      */
     public static Object getVariableValue(String name) {
-        return threadLocalVariables.get().get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,14 +39,13 @@ public class VariablesTransfer {
      * @param value the value of the variable
      */
     public static void setVariableValue(String name, Object value) {
-        threadLocalVariables.get().put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears all variables.
      */
     public static void clear() {
-        threadLocalVariables.get().clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

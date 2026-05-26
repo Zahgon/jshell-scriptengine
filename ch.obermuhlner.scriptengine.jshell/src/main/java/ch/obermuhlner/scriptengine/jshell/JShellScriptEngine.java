@@ -15,85 +15,82 @@ public class JShellScriptEngine implements ScriptEngine, Compilable {
 
     @Override
     public ScriptContext getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(ScriptContext context) {
-        Objects.requireNonNull(context);
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Bindings createBindings() {
-        return new SimpleBindings();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Bindings getBindings(int scope) {
-        return context.getBindings(scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBindings(Bindings bindings, int scope) {
-        context.setBindings(bindings, scope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(String key, Object value) {
-        getBindings(ScriptContext.ENGINE_SCOPE).put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object get(String key) {
-        return getBindings(ScriptContext.ENGINE_SCOPE).get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ScriptEngineFactory getFactory() {
-        return new JShellScriptEngineFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Reader reader) throws ScriptException {
-        return eval(readScript(reader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(String script) throws ScriptException {
-        return eval(script, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Reader reader, ScriptContext context) throws ScriptException {
-        return eval(readScript(reader), context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(String script, ScriptContext context) throws ScriptException {
-        return eval(script, context.getBindings(ScriptContext.ENGINE_SCOPE));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Reader reader, Bindings bindings) throws ScriptException {
-        return eval(readScript(reader), bindings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(String script, Bindings bindings) throws ScriptException {
-        CompiledScript compile = compile(script);
-
-        return compile.eval(bindings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompiledScript compile(Reader reader) throws ScriptException {
-        return compile(readScript(reader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompiledScript compile(String script) throws ScriptException {
-        return new JShellCompiledScript(this, script);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String readScript(Reader reader) throws ScriptException {

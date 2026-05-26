@@ -20,3 +20,7 @@ out
 # other stuff
 
 trigger_*.sh
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

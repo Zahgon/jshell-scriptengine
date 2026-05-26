@@ -5,8 +5,9 @@ import java.awt.desktop.FilesEvent;
 import java.io.*;
 
 public class ScriptEnginePerformance {
+
     public static void main(String[] args) {
-        runCompilePerformance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void runCompilePerformance() {
@@ -19,12 +20,11 @@ public class ScriptEnginePerformance {
             }
         }
         System.out.println();
-
         System.out.print("Measure ");
-        try(PrintWriter out = new PrintWriter(new BufferedWriter(new FileWriter("Compile_Multiple_Evaluations.csv")))) {
+        try (PrintWriter out = new PrintWriter(new BufferedWriter(new FileWriter("Compile_Multiple_Evaluations.csv")))) {
             out.println("# csv2chart.title=Multiple Eval vs. Single Compile + Multiple Eval");
             out.println("n, Multi Eval, Compile + Multi Eval");
-            for (int i = 0; i <= 100; i+=10) {
+            for (int i = 0; i <= 100; i += 10) {
                 System.out.print(".");
                 int n = i;
                 double millis1 = measure(() -> runMultiEvalExample(n));
@@ -35,7 +35,6 @@ public class ScriptEnginePerformance {
             e.printStackTrace();
         }
         System.out.println();
-
         System.out.print("Finished");
     }
 
@@ -50,7 +49,6 @@ public class ScriptEnginePerformance {
         try {
             ScriptEngineManager manager = new ScriptEngineManager();
             ScriptEngine engine = manager.getEngineByName("jshell");
-
             for (int i = 0; i < n; i++) {
                 engine.put("alpha", 2);
                 engine.put("beta", 3);
@@ -66,12 +64,9 @@ public class ScriptEnginePerformance {
             ScriptEngineManager manager = new ScriptEngineManager();
             ScriptEngine engine = manager.getEngineByName("jshell");
             Compilable compiler = (Compilable) engine;
-
             CompiledScript compiledScript = compiler.compile("alpha + beta");
-
             for (int i = 0; i < n; i++) {
                 Bindings bindings = engine.createBindings();
-
                 bindings.put("alpha", 2);
                 bindings.put("beta", 3);
                 Object result = compiledScript.eval(bindings);
@@ -80,5 +75,4 @@ public class ScriptEnginePerformance {
             e.printStackTrace();
         }
     }
-
 }

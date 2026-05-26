@@ -9,93 +9,64 @@ import java.util.List;
  * Factory for {@link JShellScriptEngine}.
  */
 public class JShellScriptEngineFactory implements ScriptEngineFactory {
+
     @Override
     public String getEngineName() {
-        return "JShell ScriptEngine";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getEngineVersion() {
-        return "1.1.0";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getExtensions() {
-        return Arrays.asList("jsh", "jshell");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getMimeTypes() {
-        return Arrays.asList("text/x-jshell-source");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getNames() {
-        return Arrays.asList("JShell", "jshell", "ch.obermuhlner:jshell-scriptengine", "obermuhlner-jshell");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLanguageName() {
-        return "JShell";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLanguageVersion() {
-        return System.getProperty("java.version");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getParameter(String key) {
-        switch (key) {
-            case ScriptEngine.ENGINE:
-                return getEngineName();
-            case ScriptEngine.ENGINE_VERSION:
-                return getEngineVersion();
-            case ScriptEngine.LANGUAGE:
-                return getLanguageName();
-            case ScriptEngine.LANGUAGE_VERSION:
-                return getLanguageVersion();
-            case ScriptEngine.NAME:
-                return getNames().get(0);
-            default:
-                return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMethodCallSyntax(String obj, String method, String... args) {
-        StringBuilder s = new StringBuilder();
-        s.append(obj);
-        s.append(".");
-        s.append(method);
-        s.append("(");
-        for(int i = 0; i < args.length; i++) {
-            if (i > 0) {
-                s.append(",");
-            }
-            s.append(args[i]);
-        }
-        s.append(")");
-        return s.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getOutputStatement(String toDisplay) {
-        return "System.out.println(" + toDisplay + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProgram(String... statements) {
-        StringBuilder s = new StringBuilder();
-        for(String statement : statements) {
-            s.append(statement);
-            s.append(";\n");
-        }
-        return s.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ScriptEngine getScriptEngine() {
-        return new JShellScriptEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
